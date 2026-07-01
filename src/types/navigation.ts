@@ -17,11 +17,14 @@ export type RootStackParamList = {
   PrivacyPolicy: undefined;
 };
 
+export type DrawerParamList = {
+  MainTabs: undefined;
+};
+
 export type TabParamList = {
   Home: undefined;
   Search: undefined;
   Sports: undefined;
-  Profile: undefined;
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

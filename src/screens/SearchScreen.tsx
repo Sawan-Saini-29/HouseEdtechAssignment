@@ -10,11 +10,14 @@ import {
   EmptyState,
   ResponsiveGrid,
 } from '@/components/common';
+import { TabScreenHeader } from '@/components/navigation';
 import { useSearch } from '@/hooks';
 import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 import { useAppTheme } from '@/theme';
 import { STRINGS } from '@/constants';
 import type { ContentItem, RootStackParamList } from '@/types';
+
+const TAB_BAR_OFFSET = 120;
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -65,19 +68,8 @@ export const SearchScreen: React.FC = () => {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: theme.colors.background, paddingTop: insets.top }}>
-      <Text
-        style={{
-          fontSize: layout.fontSize.xl,
-          fontWeight: '700',
-          color: theme.colors.text,
-          paddingHorizontal: layout.spacing.lg,
-          paddingTop: layout.spacing.md,
-          paddingBottom: layout.spacing.sm,
-        }}
-      >
-        {STRINGS.tabs.search}
-      </Text>
+    <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
+      <TabScreenHeader title={STRINGS.tabs.search} />
 
       <SearchBar value={query} onChangeText={setQuery} autoFocus={false} />
 
@@ -94,13 +86,13 @@ export const SearchScreen: React.FC = () => {
           renderItem={renderGridItem}
           ListHeaderComponent={resultHeader}
           contentContainerStyle={{
-            paddingBottom: insets.bottom + layout.spacing.lg,
+            paddingBottom: insets.bottom + TAB_BAR_OFFSET,
           }}
         />
       ) : (
         <ScrollView
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingBottom: insets.bottom + layout.spacing.xl }}
+          contentContainerStyle={{ paddingBottom: insets.bottom + TAB_BAR_OFFSET }}
         >
           <View style={{ marginBottom: layout.spacing.xl }}>
             <View

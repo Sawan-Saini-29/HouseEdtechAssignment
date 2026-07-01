@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "StreamFlix",
-    "slug": "hotstar-clone",
+    "slug": "expoassignment",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -34,6 +34,12 @@
       "expo-status-bar",
       "expo-font",
       "expo-video"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "1c495f8b-81f4-47af-92a1-5200c931814f"
+      }
+    },
+    "owner": "sawansainis-organization"
   }
 }

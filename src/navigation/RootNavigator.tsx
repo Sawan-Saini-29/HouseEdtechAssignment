@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { TabNavigator } from './TabNavigator';
+import { DrawerNavigator } from './DrawerNavigator';
 import { DetailScreen } from '@/screens';
 import { CategoryScreen } from '@/screens/CategoryScreen';
 import {
@@ -33,7 +33,7 @@ export const RootNavigator: React.FC = () => {
 
   return (
     <Stack.Navigator screenOptions={screenOptions}>
-      <Stack.Screen name="MainTabs" component={TabNavigator} />
+      <Stack.Screen name="MainTabs" component={DrawerNavigator} />
       <Stack.Screen
         name="Detail"
         component={DetailScreen}

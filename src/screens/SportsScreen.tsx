@@ -6,11 +6,14 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { HorizontalCarousel } from '@/components/common';
+import { TabScreenHeader } from '@/components/navigation';
 import { useSportsFeed } from '@/hooks';
 import { useResponsiveLayout } from '@/hooks/useResponsiveLayout';
 import { useAppTheme } from '@/theme';
 import { STRINGS } from '@/constants';
 import type { ContentItem, RootStackParamList } from '@/types';
+
+const TAB_BAR_OFFSET = 120;
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -29,22 +32,12 @@ export const SportsScreen: React.FC = () => {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: theme.colors.background, paddingTop: insets.top }}>
-      <Text
-        style={{
-          fontSize: layout.fontSize.xl,
-          fontWeight: '700',
-          color: theme.colors.text,
-          paddingHorizontal: layout.spacing.lg,
-          paddingVertical: layout.spacing.md,
-        }}
-      >
-        {STRINGS.tabs.sports}
-      </Text>
+    <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
+      <TabScreenHeader title={STRINGS.tabs.sports} />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: insets.bottom + layout.spacing.lg }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + TAB_BAR_OFFSET }}
       >
         {data.liveMatches.length > 0 && (
           <Animated.View entering={FadeInDown.duration(400)}>

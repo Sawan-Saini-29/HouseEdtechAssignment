@@ -5,3 +5,5 @@ export * from './useResponsiveLayout';
 export * from './useProfile';
 export * from './useSearch';
 export * from './useSportsFeed';
+export * from './useOpenDrawer';
+export * from './useRootNavigation';

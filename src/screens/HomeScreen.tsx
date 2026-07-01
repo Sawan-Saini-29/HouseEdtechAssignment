@@ -8,10 +8,14 @@ import {
   HomeSkeleton,
   ErrorState,
 } from '@/components/common';
+import { TabScreenHeader } from '@/components/navigation';
 import { CategoryList } from '@/components/home';
 import { useHomeFeed, useInfiniteCategories } from '@/hooks';
 import { useAppTheme } from '@/theme';
+import { STRINGS } from '@/constants';
 import type { ContentItem, HeroContent, RootStackParamList } from '@/types';
+
+const TAB_BAR_OFFSET = 120;
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -68,9 +72,11 @@ export const HomeScreen: React.FC = () => {
 
   return (
     <View className="flex-1" style={{ backgroundColor: theme.colors.background }}>
+      <TabScreenHeader title={STRINGS.app.name} subtitle={STRINGS.app.tagline} />
       <Animated.ScrollView
         entering={FadeIn.duration(400)}
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: TAB_BAR_OFFSET }}
         refreshControl={
           <RefreshControl
             refreshing={isRefreshing}

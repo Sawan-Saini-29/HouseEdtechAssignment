@@ -12,23 +12,10 @@ import { ErrorState, HomeSkeleton } from '@/components/common';
 import { useProfile } from '@/hooks';
 import { useAppTheme } from '@/theme';
 import { STRINGS } from '@/constants';
+import { MENU_ROUTES, type SettingsRoute } from '@/constants/menuRoutes';
 import type { ProfileMenuItem, RootStackParamList } from '@/types';
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
-
-const MENU_ROUTES = {
-  edit: 'EditProfile',
-  subscription: 'ManageSubscription',
-  watchlist: 'Watchlist',
-  appearance: 'Appearance',
-  notifications: 'Notifications',
-  downloads: 'Downloads',
-  language: 'AppLanguage',
-  help: 'HelpSupport',
-  privacy: 'PrivacyPolicy',
-} as const satisfies Record<string, keyof RootStackParamList>;
-
-type SettingsRoute = (typeof MENU_ROUTES)[keyof typeof MENU_ROUTES];
 
 export const ProfileScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
